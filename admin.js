@@ -164,7 +164,7 @@
     const cur = getEditingTemplate();
     adminSubtitle.textContent = `${cur.name} • ${cur.couple.groomShort} & ${cur.couple.brideShort}`;
     if (btnViewInvite) {
-      btnViewInvite.href = `./index.html?tpl=${encodeURIComponent(cur.id)}&open=1`;
+      btnViewInvite.href = `./index.html?tpl=${encodeURIComponent(cur.id)}`;
     }
 
     store.templates.forEach((tpl) => {
@@ -246,7 +246,7 @@
       });
 
       const btnPreview = document.createElement("a");
-      btnPreview.href = `./index.html?tpl=${encodeURIComponent(tpl.id)}&open=1`;
+      btnPreview.href = `./index.html?tpl=${encodeURIComponent(tpl.id)}`;
       btnPreview.target = "_blank";
       btnPreview.rel = "noopener noreferrer";
       btnPreview.className = "rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-[#00224c] hover:bg-gray-50";
