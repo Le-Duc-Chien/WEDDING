@@ -40,7 +40,7 @@
     const goldAccent = t.goldAccent || "#c9a24a";
 
     // Document title
-    document.title = `Thiệp Cưới ${tpl.couple.groomShort} & ${tpl.couple.brideShort} - ${tpl.name}`;
+    document.title = `Thiệp Cưới ${tpl.couple.groomShort} & ${tpl.couple.brideShort}`;
 
     // Theme surfaces
     const introOverlayEl = document.getElementById("intro-overlay");
