@@ -686,6 +686,8 @@
     setVal("ed-venueAddress", c.venue.address);
     setVal("ed-mapLat", c.venue.mapLat);
     setVal("ed-mapLng", c.venue.mapLng);
+    setVal("ed-mapQuickPaste", "");
+    updateAdminMapPreview();
 
     setVal("ed-dcSubtitle", c.dressCode.subtitle);
     [0, 1, 2].forEach((i) => {
@@ -730,6 +732,62 @@
       });
     }
   });
+
+  const edMapLat = document.getElementById("ed-mapLat");
+  const edMapLng = document.getElementById("ed-mapLng");
+  const edMapQuickPaste = document.getElementById("ed-mapQuickPaste");
+  const previewAdminMap = document.getElementById("preview-admin-map");
+
+  function updateAdminMapPreview() {
+    if (!previewAdminMap) return;
+    let lat = parseFloat(getVal("ed-mapLat"));
+    let lng = parseFloat(getVal("ed-mapLng"));
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    if (Math.abs(lat) > 90 && Math.abs(lng) <= 90) {
+      [lat, lng] = [lng, lat];
+    }
+    previewAdminMap.src = `https://maps.google.com/maps?q=${lat},${lng}&hl=vi&z=15&output=embed`;
+  }
+
+  function parseCoordsFromText(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return null;
+    const pinMatch = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (pinMatch) {
+      return { lat: parseFloat(pinMatch[1]), lng: parseFloat(pinMatch[2]) };
+    }
+    const atMatch = s.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+    if (atMatch) {
+      return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+    }
+    const pairMatch = s.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if (pairMatch) {
+      return { lat: parseFloat(pairMatch[1]), lng: parseFloat(pairMatch[2]) };
+    }
+    return null;
+  }
+
+  if (edMapQuickPaste) {
+    edMapQuickPaste.addEventListener("input", () => {
+      const parsed = parseCoordsFromText(edMapQuickPaste.value);
+      if (!parsed) return;
+      let { lat, lng } = parsed;
+      let swapped = false;
+      if (Math.abs(lat) > 90 && Math.abs(lng) <= 90) {
+        [lat, lng] = [lng, lat];
+        swapped = true;
+      }
+      setVal("ed-mapLat", lat);
+      setVal("ed-mapLng", lng);
+      updateAdminMapPreview();
+      if (swapped) {
+        showToast("Đã tự động đảo lại đúng Vĩ độ / Kinh độ cho bạn!");
+      }
+    });
+  }
+
+  if (edMapLat) edMapLat.addEventListener("input", updateAdminMapPreview);
+  if (edMapLng) edMapLng.addEventListener("input", updateAdminMapPreview);
 
   document.querySelectorAll("[data-upload-target]").forEach((fileInput) => {
     const targetId = fileInput.getAttribute("data-upload-target");
@@ -819,11 +877,16 @@
       calendarHighlightDay: Number(getVal("ed-calDay")) || 19,
     };
 
+    let mapLat = parseFloat(getVal("ed-mapLat"));
+    let mapLng = parseFloat(getVal("ed-mapLng"));
+    if (Number.isFinite(mapLat) && Number.isFinite(mapLng) && Math.abs(mapLat) > 90 && Math.abs(mapLng) <= 90) {
+      [mapLat, mapLng] = [mapLng, mapLat];
+    }
     c.venue = {
       name: getVal("ed-venueName").trim(),
       address: getVal("ed-venueAddress").trim(),
-      mapLat: Number(getVal("ed-mapLat")) || 10.7614,
-      mapLng: Number(getVal("ed-mapLng")) || 106.7010,
+      mapLat: Number.isFinite(mapLat) ? mapLat : 10.7614,
+      mapLng: Number.isFinite(mapLng) ? mapLng : 106.7010,
     };
 
     c.dressCode = {

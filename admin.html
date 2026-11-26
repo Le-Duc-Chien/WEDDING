@@ -445,13 +445,37 @@
               <label class="block text-xs font-semibold text-gray-600 mb-1">Địa chỉ đầy đủ</label>
               <input id="ed-venueAddress" type="text" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
             </div>
+            <div class="sm:col-span-2 rounded-lg bg-[#f7f5ee]/70 p-3 space-y-2">
+              <label for="ed-mapQuickPaste" class="block text-xs font-bold text-[#00224c]">
+                Dán nhanh tọa độ hoặc link Google Maps (tự động tách Vĩ độ &amp; Kinh độ)
+              </label>
+              <input
+                id="ed-mapQuickPaste"
+                type="text"
+                placeholder="VD: 19.61611, 105.68167 hoặc link https://www.google.com/maps/..."
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-mono outline-none focus:border-[#00224c]"
+              />
+              <p class="text-[11px] text-[#00224c]/70">
+                Mẹo: Mở Google Maps → chuột phải vào đúng vị trí nhà/nhà hàng → bấm vào cặp số tọa độ đầu tiên (VD: <code>19.61611, 105.68167</code>) để copy rồi dán vào đây.
+              </p>
+            </div>
             <div>
               <label class="block text-xs font-semibold text-gray-600 mb-1">Vĩ độ bản đồ (Latitude)</label>
-              <input id="ed-mapLat" type="number" step="0.0001" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono" />
+              <input id="ed-mapLat" type="number" step="any" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-gray-600 mb-1">Kinh độ bản đồ (Longitude)</label>
-              <input id="ed-mapLng" type="number" step="0.0001" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono" />
+              <input id="ed-mapLng" type="number" step="any" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono" />
+            </div>
+            <div class="sm:col-span-2">
+              <p class="block text-xs font-semibold text-gray-600 mb-1">Xem trước bản đồ trực tiếp</p>
+              <iframe
+                id="preview-admin-map"
+                title="Xem trước bản đồ địa điểm"
+                src="https://maps.google.com/maps?q=10.7614,106.7010&hl=vi&z=15&output=embed"
+                loading="lazy"
+                class="h-48 w-full rounded-lg border border-gray-200 bg-white"
+              ></iframe>
             </div>
             <div>
               <label class="block text-xs font-semibold text-gray-600 mb-1">Mô tả Dress Code</label>

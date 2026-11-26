@@ -227,18 +227,25 @@
       venueAddrEl.textContent = tpl.venue.address;
       venueAddrEl.style.color = hexToRgba(primary, 0.72);
     }
+    let lat = parseFloat(tpl.venue.mapLat);
+    let lng = parseFloat(tpl.venue.mapLng);
+    const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
+    if (hasCoords && Math.abs(lat) > 90 && Math.abs(lng) <= 90) {
+      [lat, lng] = [lng, lat];
+    }
+    if (!hasCoords) {
+      lat = 10.7614;
+      lng = 106.7010;
+    }
+
     const mapIframe = document.getElementById("venue-map-iframe");
     if (mapIframe) {
-      const lat = Number(tpl.venue.mapLat) || 10.7614;
-      const lng = Number(tpl.venue.mapLng) || 106.7010;
-      const dLat = 0.0032;
-      const dLng = 0.0042;
-      const bbox = `${(lng - dLng).toFixed(4)}%2C${(lat - dLat).toFixed(4)}%2C${(lng + dLng).toFixed(4)}%2C${(lat + dLat).toFixed(4)}`;
-      mapIframe.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat.toFixed(4)}%2C${lng.toFixed(4)}`;
+      mapIframe.src = `https://maps.google.com/maps?q=${lat},${lng}&hl=vi&z=15&output=embed`;
     }
     const dirLink = document.getElementById("venue-directions-link");
     if (dirLink) {
-      dirLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(tpl.venue.address)}`;
+      const dest = hasCoords ? `${lat},${lng}` : tpl.venue.address;
+      dirLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
       dirLink.style.color = hexToRgba(primary, 0.72);
     }
 
