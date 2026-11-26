@@ -234,13 +234,13 @@
       [lat, lng] = [lng, lat];
     }
     if (!hasCoords) {
-      lat = 10.7614;
-      lng = 106.7010;
+      lat = 19.61611;
+      lng = 105.68167;
     }
 
     const mapIframe = document.getElementById("venue-map-iframe");
     if (mapIframe) {
-      mapIframe.src = `https://maps.google.com/maps?q=${lat},${lng}&hl=vi&z=15&output=embed`;
+      mapIframe.src = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${lat},${lng}!6i15!3m1!1svi!5m1!1svi`;
     }
     const dirLink = document.getElementById("venue-directions-link");
     if (dirLink) {

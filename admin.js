@@ -746,7 +746,7 @@
     if (Math.abs(lat) > 90 && Math.abs(lng) <= 90) {
       [lat, lng] = [lng, lat];
     }
-    previewAdminMap.src = `https://maps.google.com/maps?q=${lat},${lng}&hl=vi&z=15&output=embed`;
+    previewAdminMap.src = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${lat},${lng}!6i15!3m1!1svi!5m1!1svi`;
   }
 
   function parseCoordsFromText(raw) {
@@ -885,8 +885,8 @@
     c.venue = {
       name: getVal("ed-venueName").trim(),
       address: getVal("ed-venueAddress").trim(),
-      mapLat: Number.isFinite(mapLat) ? mapLat : 10.7614,
-      mapLng: Number.isFinite(mapLng) ? mapLng : 106.7010,
+      mapLat: Number.isFinite(mapLat) ? mapLat : 19.61611,
+      mapLng: Number.isFinite(mapLng) ? mapLng : 105.68167,
     };
 
     c.dressCode = {

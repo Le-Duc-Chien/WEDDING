@@ -121,10 +121,10 @@
       calendarHighlightDay: 19,
     },
     venue: {
-      name: "Nhà Hàng Tiệc Cưới Riverside Palace",
-      address: "Nhà Hàng Tiệc Cưới Riverside Palace, 360D Bến Vân Đồn, Phường 1, Quận 4, TP. Hồ Chí Minh",
-      mapLat: 10.7614,
-      mapLng: 106.7010,
+      name: "Nông Cống, Thanh Hóa",
+      address: "Thị trấn Nông Cống, Huyện Nông Cống, Tỉnh Thanh Hóa",
+      mapLat: 19.61611,
+      mapLng: 105.68167,
     },
     dressCode: {
       subtitle: "Trang phục dự tiệc",
